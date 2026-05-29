@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carreata Fasipe</title>
+    <link rel="stylesheet" href="stylo.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <span>Carreata</span>
+                <strong>Fasipe 2026</strong>
+            </div>
+            <nav class="site-nav">
+                <a href="#sobre">Sobre</a>
+                <a href="#programacao">Programação</a>
+                <a href="#cadastro">Cadastro</a>
+                <a href="#checkin">Check-in</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <p class="eyebrow">Junte-se à mobilização</p>
+                <h1>Carreata Fasipe 2026</h1>
+                <p>Uma grande manifestação de apoio, união e participação cidadã. Venha com seu carro, sua bandeira e seu entusiasmo.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#programacao">Confira a rota</a>
+                    <a class="btn btn-secondary" href="#contato">Participe</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre" class="section sobre">
+            <div class="container section-grid">
+                <div>
+                    <h2>O que é a Carreata Fasipe?</h2>
+                    <p>A Carreata Fasipe é um evento para o brasipe.</p>
+                </div>
+                <div class="feature-list">
+                    <article class="feature-card">
+                        <h3>Data</h3>
+                        <p>25 de junho de 2026</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Partida</h3>
+                        <p>Praça Central às 9h</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Objetivo</h3>
+                        <p>Mobilizar e inspirar ações locais com responsabilidade e respeito.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="programacao" class="section programacao">
+            <div class="container">
+                <h2>Programação</h2>
+                <div class="program-grid">
+                    <article class="program-card">
+                        <h3>9h - Concentração</h3>
+                        <p>Recepção na Praça Central com som, bandeiras e mensagens de incentivo.</p>
+                    </article>
+                    <article class="program-card">
+                        <h3>10h - Início da carreata</h3>
+                        <p>Saída pela avenida principal com percurso planejado para maior segurança.</p>
+                    </article>
+                    <article class="program-card">
+                        <h3>11h30 - Encerramento</h3>
+                        <p>Celebração final com agradecimentos e orientações para dispersão tranquila.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="cadastro" class="section cadastro">
+            <div class="container checkin-grid">
+                <div>
+                    <h2>Cadastro do participante</h2>
+                    <p>Registre o participante que irá participar da carreata antes de realizar o check-in.</p>
+                    <div id="register-result" class="checkin-result" aria-live="polite"></div>
+                    <div id="participant-list" class="participant-list"></div>
+                </div>
+                <form id="registration-form" class="checkin-form">
+                    <label>
+                        Matrícula do participante
+                        <input id="register-id" type="text" placeholder="Ex: 2026001" required>
+                    </label>
+                    <label>
+                        Nome completo
+                        <input id="register-name" type="text" placeholder="Digite o nome do participante" required>
+                    </label>
+                    <label>
+                        E-mail
+                        <input id="register-email" type="email" placeholder="Digite o e-mail" required>
+                    </label>
+                    <label>
+                        Telefone
+                        <input id="register-phone" type="tel" placeholder="(00) 00000-0000" required>
+                    </label>
+                    <button type="submit" class="btn btn-primary">Cadastrar participante</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="galeria" class="section galeria">
+            <div class="container">
+                <h2>Galeria</h2>
+                <p>Veja como será o visual da carreata e inspire-se para montar seu veículo.</p>
+                <div class="gallery-grid">
+                    <div class="gallery-card">Carro de apoio</div>
+                    <div class="gallery-card">Bandeiras e faixas</div>
+                    <div class="gallery-card">Equipe animada</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="checkin" class="section checkin">
+            <div class="container checkin-grid">
+                <div>
+                    <h2>Check-in do participante</h2>
+                    <p>Realize o check-in com localização, registro de data/hora, trajeto e foto.</p>
+                    <div id="checkin-result" class="checkin-result" aria-live="polite"></div>
+                    <div id="checkin-history" class="history-list"></div>
+                </div>
+                <form id="checkin-form" class="checkin-form">
+                    <label>
+                        Matrícula do participante
+                        <input id="student-id" type="text" placeholder="Ex: 2026001" required>
+                    </label>
+                    <label>
+                        Nome completo
+                        <input id="student-name" type="text" placeholder="Digite seu nome" required>
+                    </label>
+                    <label>
+                        Trajeto
+                        <select id="route-select" required>
+                            <option value="">Escolha o trajeto</option>
+                            <option value="Praça Central → Av. Principal">Praça Central → Av. Principal</option>
+                            <option value="Av. Principal → Parque da Cidade">Av. Principal → Parque da Cidade</option>
+                            <option value="Parque da Cidade → Retorno ao ponto de chegada">Parque da Cidade → Retorno ao ponto de chegada</option>
+                        </select>
+                    </label>
+                    <label class="upload-field">
+                        Foto do participante
+                        <input id="photo-upload" type="file" accept="image/*" required>
+                    </label>
+                    <div id="photo-preview" class="photo-preview">Nenhuma foto selecionada.</div>
+                    <div class="location-group">
+                        <button type="button" id="get-location" class="btn btn-secondary">Solicitar localização</button>
+                        <span id="location-status" class="location-status">Nenhuma localização obtida.</span>
+                    </div>
+                    <input id="student-lat" type="hidden">
+                    <input id="student-lng" type="hidden">
+                    <button type="submit" class="btn btn-primary">Confirmar presença</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="contato" class="section contato">
+            <div class="container contact-grid">
+                <div>
+                    <h2>Fale conosco</h2>
+                    <p>Quer saber mais ou confirmar sua participação? Entre em contato pelos nossos canais abaixo.</p>
+                    <ul>
+                        <li><strong>WhatsApp:</strong> (00) 9 0000-0000</li>
+                        <li><strong>E-mail:</strong> contato@carreatafasipe.com</li>
+                        <li><strong>Local de apoio:</strong> Praça Central, Sala 4</li>
+                    </ul>
+                </div>
+                <form class="contact-form">
+                    <label>
+                        Seu nome
+                        <input type="text" placeholder="Digite seu nome">
+                    </label>
+                    <label>
+                        Seu e-mail
+                        <input type="email" placeholder="Digite seu e-mail">
+                    </label>
+                    <label>
+                        Mensagem
+                        <textarea rows="5" placeholder="Escreva uma mensagem"></textarea>
+                    </label>
+                    <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Carreata Fasipe © 2026 • Mobilização com responsabilidade</p>
+            <p>Feito para a comunidade e para quem acredita em mudança.</p>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+</body>
+</html>
