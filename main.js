@@ -1,10 +1,7 @@
 const STORAGE_PARTICIPANTS = 'carreataParticipants';
 const STORAGE_CHECKINS = 'carreataCheckins';
 
-const defaultStudents = [
-    { id: '2026001', name: 'João Silva', email: 'joao@fasipe.com.br', phone: '(00) 90000-0001' },
-    { id: '2026002', name: 'Maria Santos', email: 'maria@fasipe.com.br', phone: '(00) 90000-0002' }
-];
+const defaultStudents = [];
 
 let participants = loadParticipants();
 let checkins = loadCheckins();
@@ -12,6 +9,8 @@ let checkins = loadCheckins();
 const registrationForm = document.getElementById('registration-form');
 const registerResult = document.getElementById('register-result');
 const participantList = document.getElementById('participant-list');
+const participantCount = document.getElementById('participant-count');
+const checkinCount = document.getElementById('checkin-count');
 
 const checkinForm = document.getElementById('checkin-form');
 const resultBox = document.getElementById('checkin-result');
@@ -23,13 +22,16 @@ const photoUpload = document.getElementById('photo-upload');
 const photoPreview = document.getElementById('photo-preview');
 const historyList = document.getElementById('checkin-history');
 
+let isSubmitting = false;
+
 renderParticipantList();
 renderCheckinHistory();
+updateCounts();
 
-registrationForm.addEventListener('submit', handleRegistration);
-checkinForm.addEventListener('submit', handleCheckin);
-locationButton.addEventListener('click', requestLocation);
-photoUpload.addEventListener('change', handlePhotoPreview);
+if (registrationForm) registrationForm.addEventListener('submit', handleRegistration);
+if (checkinForm) checkinForm.addEventListener('submit', handleCheckin);
+if (locationButton) locationButton.addEventListener('click', requestLocation);
+if (photoUpload) photoUpload.addEventListener('change', handlePhotoPreview);
 
 function loadParticipants() {
     const stored = localStorage.getItem(STORAGE_PARTICIPANTS);
@@ -71,8 +73,9 @@ function handleRegistration(event) {
     const name = document.getElementById('register-name').value.trim();
     const email = document.getElementById('register-email').value.trim();
     const phone = document.getElementById('register-phone').value.trim();
+    const team = document.getElementById('register-team').value.trim();
 
-    if (!id || !name || !email || !phone) {
+    if (!id || !name || !team || !email || !phone) {
         showRegisterResult('Preencha todos os campos para cadastrar o participante.', 'error');
         return;
     }
@@ -82,16 +85,18 @@ function handleRegistration(event) {
         return;
     }
 
-    const participant = { id, name, email, phone };
+    const participant = { id, name, team, email, phone };
     participants.push(participant);
     saveParticipants();
     renderParticipantList();
+    updateCounts();
     registrationForm.reset();
-    showRegisterResult(`Participante cadastrado com sucesso: ${name} (${id}).`, 'success');
+    showRegisterResult(`Participante cadastrado com sucesso: ${name} (${id}) - ${team}.`, 'success');
 }
 
 function handleCheckin(event) {
     event.preventDefault();
+    if (isSubmitting) return;
 
     const studentId = document.getElementById('student-id').value.trim();
     const studentName = document.getElementById('student-name').value.trim();
@@ -122,34 +127,53 @@ function handleCheckin(event) {
         return;
     }
 
-    const timestamp = new Date().toISOString();
-    const displayTime = new Date(timestamp).toLocaleString('pt-BR', {
-        dateStyle: 'short',
-        timeStyle: 'short'
-    });
+    isSubmitting = true;
 
-    const checkin = {
-        id: student.id,
-        name: student.name,
-        email: student.email,
-        phone: student.phone,
-        route,
-        photoName: file.name,
-        timestamp,
-        displayTime,
-        latitude: parseFloat(studentLat).toFixed(5),
-        longitude: parseFloat(studentLng).toFixed(5)
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        const photoData = e.target.result;
+
+        const timestamp = new Date().toISOString();
+        const displayTime = new Date(timestamp).toLocaleString('pt-BR', {
+            dateStyle: 'short',
+            timeStyle: 'short'
+        });
+
+        const checkin = {
+            id: student.id,
+            name: student.name,
+            team: student.team || 'Não informado',
+            email: student.email,
+            phone: student.phone,
+            route,
+            photoName: file.name,
+            photoData: photoData,
+            timestamp,
+            displayTime,
+            latitude: parseFloat(studentLat).toFixed(5),
+            longitude: parseFloat(studentLng).toFixed(5)
+        };
+
+        checkins.unshift(checkin);
+        saveCheckins();
+        renderCheckinHistory();
+        updateCounts();
+        showResult(`Check-in confirmado para ${student.name}. Trajeto: ${route}. Hora: ${displayTime}.`, 'success');
+
+        checkinForm.reset();
+        locationStatus.textContent = 'Nenhuma localização obtida.';
+        latInput.value = '';
+        lngInput.value = '';
+        photoPreview.textContent = 'Nenhuma foto selecionada.';
+        isSubmitting = false;
     };
 
-    checkins.unshift(checkin);
-    saveCheckins();
-    renderCheckinHistory();
-    showResult(`Check-in confirmado para ${student.name}. Trajeto: ${route}. Hora: ${displayTime}.`, 'success');
-    checkinForm.reset();
-    locationStatus.textContent = 'Nenhuma localização obtida.';
-    latInput.value = '';
-    lngInput.value = '';
-    photoPreview.textContent = 'Nenhuma foto selecionada.';
+    reader.onerror = function () {
+        showResult('Erro ao ler a foto. Tente novamente.', 'error');
+        isSubmitting = false;
+    };
+
+    reader.readAsDataURL(file);
 }
 
 function requestLocation() {
@@ -212,8 +236,13 @@ function renderParticipantList() {
     }
 
     participantList.innerHTML = '<h3>Participantes cadastrados</h3>' +
-        participants.map((participant) =>
-            `<div class="participant-card"><strong>${participant.name}</strong> <span>${participant.id}</span><br>${participant.email} · ${participant.phone}</div>`
+        participants.map((p) =>
+            `<div class="participant-card">
+                <strong>${p.name}</strong>
+                <span>${p.id}</span><br>
+                <small>${p.team}</small><br>
+                ${p.email} · ${p.phone}
+            </div>`
         ).join('');
 }
 
@@ -226,18 +255,25 @@ function renderCheckinHistory() {
     }
 
     historyList.innerHTML = '<h3>Últimos check-ins</h3>' +
-        checkins.slice(0, 5).map((checkin) =>
+        checkins.slice(0, 5).map((c) =>
             `<div class="history-card">
-                <strong>${checkin.name} (<span>${checkin.id}</span>)</strong>
-                <p><strong>Trajeto:</strong> ${checkin.route}</p>
-                <p><strong>Data/Hora:</strong> ${checkin.displayTime}</p>
-                <p><strong>Localização:</strong> ${checkin.latitude}, ${checkin.longitude}</p>
-                <p><strong>Foto:</strong> ${checkin.photoName}</p>
+                <strong>${c.name} (${c.id})</strong>
+                <p><strong>Equipe:</strong> ${c.team}</p>
+                <p><strong>Trajeto:</strong> ${c.route}</p>
+                <p><strong>Data/Hora:</strong> ${c.displayTime}</p>
+                <p><strong>Localização:</strong> ${c.latitude}, ${c.longitude}</p>
+                <p><strong>Foto:</strong> ${c.photoName}</p>
             </div>`
         ).join('');
 }
 
+function updateCounts() {
+    if (participantCount) participantCount.textContent = participants.length;
+    if (checkinCount) checkinCount.textContent = checkins.length;
+}
+
 function showResult(message, type) {
+    if (!resultBox) return;
     resultBox.textContent = message;
     resultBox.className = 'checkin-result ' + type;
 }

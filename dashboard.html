@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - Carreata Fasipe</title>
+    <link rel="stylesheet" href="stylo.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <img src="../imagens/fasipe logo.png" alt="Fasipe Logo" class="logo-img">
+                <span>Carreata</span>
+                <strong>Fasipe 2026</strong>
+            </div>
+            <nav class="site-nav">
+                <a href="index.HTML">Início</a>
+                <a href="dashboard.html" class="active">Painel</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section dashboard-hero">
+            <div class="container">
+                <h1>Painel de controle</h1>
+                <p>Acompanhe todos os participantes cadastrados e check-ins realizados.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <strong id="dash-participant-count">0</strong>
+                        <span>Participantes</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong id="dash-checkin-count">0</strong>
+                        <span>Check-ins</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong id="dash-team-count">0</strong>
+                        <span>Equipes</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong id="dash-today-count">0</strong>
+                        <span>Check-ins hoje</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section dash-section">
+            <div class="container">
+                <h2>Participantes cadastrados</h2>
+                <div class="table-wrapper">
+                    <table class="dash-table" id="participants-table">
+                        <thead>
+                            <tr>
+                                <th>Matrícula</th>
+                                <th>Nome</th>
+                                <th>Equipe/Turma</th>
+                                <th>E-mail</th>
+                                <th>Telefone</th>
+                            </tr>
+                        </thead>
+                        <tbody id="participants-tbody"></tbody>
+                    </table>
+                </div>
+                <p id="no-participants-msg" class="empty-msg">Nenhum participante cadastrado.</p>
+            </div>
+        </section>
+
+        <section class="section dash-section">
+            <div class="container">
+                <h2>Histórico de check-ins</h2>
+                <div class="table-wrapper">
+                    <table class="dash-table" id="checkins-table">
+                        <thead>
+                            <tr>
+                                <th>Matrícula</th>
+                                <th>Nome</th>
+                                <th>Equipe</th>
+                                <th>Trajeto</th>
+                                <th>Data/Hora</th>
+                                <th>Localização</th>
+                                <th>Foto</th>
+                            </tr>
+                        </thead>
+                        <tbody id="checkins-tbody"></tbody>
+                    </table>
+                </div>
+                <p id="no-checkins-msg" class="empty-msg">Nenhum check-in registrado.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Carreata Fasipe &copy; 2026 &bull; Mobilização com responsabilidade</p>
+            <p>Feito para a comunidade e para quem acredita em mudan&ccedil;a.</p>
+        </div>
+    </footer>
+    <script src="dashboard.js"></script>
+</body>
+</html>

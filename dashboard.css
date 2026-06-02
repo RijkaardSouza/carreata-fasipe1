@@ -1,0 +1,152 @@
+.dashboard-hero {
+    background: #e8f5e9;
+    padding: 3rem 0 1rem;
+}
+
+.dashboard-hero h1 {
+    font-size: 2.2rem;
+    color: #1b5e20;
+}
+
+.dashboard-hero p {
+    color: #47585d;
+    margin-top: 0.5rem;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(31, 56, 44, 0.08);
+    border: 1px solid #e6f0e8;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 2.2rem;
+    color: #1b5e20;
+    margin-bottom: 0.25rem;
+}
+
+.stat-card span {
+    color: #71818a;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.dash-section {
+    padding: 2rem 0;
+}
+
+.dash-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    color: #1b3f2f;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 1rem;
+    border: 1px solid #e0ebe3;
+    background: #fff;
+}
+
+.dash-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.dash-table th {
+    background: #e8f5e9;
+    color: #1b5e20;
+    text-align: left;
+    padding: 0.85rem 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 2px solid #c8e6c9;
+}
+
+.dash-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #ecf2f0;
+    vertical-align: middle;
+}
+
+.dash-table tr:hover td {
+    background: #f5fbf6;
+}
+
+.dash-table tr:last-child td {
+    border-bottom: none;
+}
+
+.dash-photo {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    border: 2px solid #c8e6c9;
+    transition: transform 0.2s;
+}
+
+.dash-photo:hover {
+    transform: scale(1.8);
+    z-index: 10;
+    position: relative;
+}
+
+.no-photo {
+    color: #999;
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+.empty-msg {
+    text-align: center;
+    padding: 2rem;
+    color: #71818a;
+    font-weight: 600;
+    background: #fff;
+    border-radius: 1rem;
+    border: 1px dashed #c8e6c9;
+}
+
+@media (max-width: 768px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dash-table {
+        font-size: 0.85rem;
+    }
+
+    .dash-table th,
+    .dash-table td {
+        padding: 0.6rem 0.5rem;
+    }
+
+    .dash-photo {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat-card strong {
+        font-size: 1.6rem;
+    }
+}
